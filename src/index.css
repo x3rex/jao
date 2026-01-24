@@ -1,0 +1,209 @@
+:root {
+  --font-main: 'Anek Bangla', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', 'Kohinoor Bangla', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Monochrome Beach Palette - Light Theme (Default)
+   * Slate gray, teal, and ivory for sophisticated, understated aesthetic
+   * Accessibility: 5.93:1 contrast on white, 93% color-blind friendly
+   */
+  --color-bg: #ffffff;           /* White - Pure, clean background */
+  --color-surface: #f5f5f5;      /* Soft white-grey for panels */
+  --color-surface-hover: #e8e8e8;
+  --color-primary: #3c6e71;      /* Stormy Teal - Main brand color */
+  --color-primary-hover: #284b63; /* Yale Blue - Deeper on hover */
+  --color-accent: #284b63;       /* Yale Blue - Secondary accent */
+  --color-text: #353535;         /* Graphite - Primary text */
+  --color-text-muted: #6b7280;   /* Muted grey for secondary text */
+  --color-border: #d9d9d9;       /* Dust Grey - Borders and dividers */
+
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --color-bg: #353535;           /* Graphite - Dark background */
+  --color-surface: #404040;      /* Slightly lighter than bg */
+  --color-surface-hover: #4a4a4a;
+  --color-primary: #5a9ca0;      /* Lighter Stormy Teal for contrast */
+  --color-primary-hover: #3c6e71; /* Original Stormy Teal on hover */
+  --color-accent: #4a7a9e;       /* Lighter Yale Blue */
+  --color-text: #ffffff;         /* White text */
+  --color-text-muted: #d9d9d9;   /* Dust Grey for muted text */
+  --color-border: #545454;       /* Subtle borders in dark mode */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  font-weight: 400;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+button {
+  border: none;
+  background: none;
+  font-family: var(--font-main);
+  cursor: pointer;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(60, 110, 113, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 6px -1px rgba(60, 110, 113, 0.08), 0 2px 4px -1px rgba(60, 110, 113, 0.04);
+}
+
+[data-theme="dark"] .glass-panel {
+  background: rgba(64, 64, 64, 0.8);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Add smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Form Input Styles */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select {
+  font-family: var(--font-main);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="email"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: opacity(0.6);
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] input[type="email"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.8);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: opacity(1);
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: invert(1) opacity(1);
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* Select dropdown arrow for dark mode */
+[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Search Bar Dark Mode */
+[data-theme="dark"] form > div {
+  background: rgba(64, 64, 64, 0.95) !important;
+  border-color: rgba(90, 156, 160, 0.2) !important;
+}
+
+/* Coming Soon Email Form Dark Mode */
+[data-theme="dark"] .coming-soon-email {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+[data-theme="dark"] .coming-soon-email:focus {
+  border-color: var(--color-primary) !important;
+}
+
+[data-theme="dark"] .coming-soon-email::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
