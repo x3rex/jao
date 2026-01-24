@@ -47,6 +47,8 @@ export const ComingSoon: React.FC = () => {
             }}>
                 {/* Logo */}
                 <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
                     justifyContent: 'center',
                     gap: '12px',
                     marginBottom: '48px'
@@ -56,7 +58,8 @@ export const ComingSoon: React.FC = () => {
                         fontSize: '3.5rem',
                         fontWeight: 800,
                         color: 'var(--color-text)',
-                        letterSpacing: '-0.02em'
+                        letterSpacing: '-0.02em',
+                        lineHeight: 1
                     }}>
                         jao
                     </h1>
