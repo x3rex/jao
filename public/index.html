@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jao | Navigation for your handlebar</title>
+<meta name="description" content="Jao is a round display for your motorcycle. It shows the next turn, your speed and who is calling, while your phone stays in your pocket.">
+<meta name="theme-color" content="#e6e7ea">
+<link rel="canonical" href="https://www.jao.bd/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.jao.bd/">
+<meta property="og:title" content="Jao | Navigation for your handlebar">
+<meta property="og:description" content="A round display for your motorcycle. Try the real thing in your browser.">
+<meta property="og:image" content="https://www.jao.bd/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-sky="1">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <a class="logo" href="#main" aria-label="Jao, to the start">
+    <svg viewBox="-19.6 11.95 125.95 70.3" aria-hidden="true"><g transform="translate(12.9 0) rotate(20 0 62)"><circle class="dot" cx="0" cy="24.3" r="6.6"/><path d="M0 39.5V63A10 10 0 0 1 -19.66 65.59" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/></g><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"><circle cx="45" cy="51" r="12"/><path d="M57 51v12"/><circle cx="81.6" cy="51" r="12"/></g></svg>
+  </a>
+  <nav aria-label="Page">
+    <a href="#turns">The display</a>
+    <a href="#app">The app</a>
+    <a href="#details">Details</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="ride">
+
+  <!-- The display: it stays in view while the text goes by -->
+  <div class="stage">
+    <div class="device" id="device">
+      <button class="key key-pwr needs-js" type="button" data-key="1" aria-label="PWR button on the display. Press to open, hold for the menu."><span>PWR</span></button>
+      <button class="key key-boot needs-js" type="button" data-key="0" aria-label="BOOT button on the display. Press for the next page."><span>BOOT</span></button>
+      <div class="shell">
+        <div class="glass">
+          <img id="still" src="assets/img/screen-ride.webp" width="466" height="466" alt="The display: the map, with a left turn in 45 metres">
+          <canvas id="screen" width="466" height="466" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="under needs-js">
+      <p id="hint">This is Jao’s real software. Swipe it.</p>
+      <button class="sound" id="sound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <span>Sound off</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="story">
+
+    <section class="leg hero" data-scene="0" data-sky="1" data-still="ride">
+      <h1>Your next turn, <br>on the handlebar.</h1>
+      <p>Jao is a small round display for your motorcycle. It shows the way, your speed and who is calling, while your phone stays in your pocket.</p>
+      <a class="go" href="#turns">Take it for a ride</a>
+    </section>
+
+    <section class="leg" id="turns" data-scene="1" data-sky="1" data-still="turn">
+      <h2>An arrow, a distance, a road.</h2>
+      <p>You can read it in one glance. The ring fills and turns amber as the turn gets close. The limit sign pulses red when you go too fast.</p>
+      <p>It also says the turn out loud from its own speaker.</p>
+      <div class="do needs-js"><button type="button" data-do="hear">Hear a turn</button></div>
+    </section>
+
+    <section class="leg" id="map" data-scene="2" data-sky="2" data-still="map">
+      <h2>The map turns with you.</h2>
+      <p>You see the streets around you, your position and the next turn. If you want more, the detailed map adds the road name, your speed, the arrival time and a compass.</p>
+      <div class="pick needs-js" role="group" aria-label="Map">
+        <button type="button" data-do="map0" aria-pressed="true">Simple</button>
+        <button type="button" data-do="map1" aria-pressed="false">Detailed</button>
+      </div>
+    </section>
+
+    <section class="leg" id="calls" data-scene="3" data-sky="3" data-still="calls">
+      <h2>See who it is. Keep riding.</h2>
+      <p>Calls and messages slide in at the top, and the directions stay readable below. Answer, decline or send a quick reply with one press.</p>
+      <p>If a turn is less than 150 metres away, they wait. Messages show in any language, Bangla included.</p>
+      <div class="do needs-js">
+        <button type="button" data-do="call">A call</button>
+        <button type="button" data-do="message">A message</button>
+        <button type="button" data-do="bangla">One in Bangla</button>
+      </div>
+    </section>
+
+    <section class="leg" id="lean" data-scene="4" data-sky="4" data-still="lean">
+      <h2>How far did you lean?</h2>
+      <p>The display has its own motion sensor. It shows your lean as you ride and remembers the deepest one on each side.</p>
+      <div class="tilt needs-js">
+        <label for="tilt">Lean the bike</label>
+        <input id="tilt" type="range" min="-45" max="45" step="1" value="0" aria-valuetext="upright">
+      </div>
+      <div class="pick needs-js" role="group" aria-label="Page on the display">
+        <button type="button" data-do="page3" aria-pressed="true">Lean</button>
+        <button type="button" data-do="page2" aria-pressed="false">Speed</button>
+        <button type="button" data-do="page4" aria-pressed="false">Trip</button>
+        <button type="button" data-do="sprint" aria-pressed="false">0–100</button>
+      </div>
+    </section>
+
+    <section class="leg" id="menu" data-scene="6" data-sky="5" data-still="menu">
+      <h2>Everything else is in the ring.</h2>
+      <p>Swipe down, or press PWR twice. Choose one here and it opens on the display.</p>
+      <ul class="tiles">
+        <li><button type="button" data-do="open7"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.3A7 7 0 0 0 5 9.700C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.700" r="2.500"/></svg><b>Go to</b><span>Your saved places</span></button></li>
+        <li><button type="button" data-do="music"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><b>Music</b><span>Controls your phone’s player</span></button></li>
+        <li><button type="button" data-do="open6"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4"/></svg><b>Notifications</b><span>What you missed on this ride</span></button></li>
+        <li><button type="button" data-do="open2"><svg viewBox="0 0 24 24"><path d="M8 18.500h9a3.700 3.700 0 0 0 .4-7.400 5.200 5.200 0 0 0-9.900-.8A4.200 4.200 0 0 0 8 18.500z"/><path d="M6 7.500 4.800 6.300M9.500 5.500V4"/></svg><b>Weather</b><span>Warns you before rain</span></button></li>
+        <li><button type="button" data-do="open8"><svg viewBox="0 0 24 24"><path d="M12 3.500s6 6.300 6 10.700a6 6 0 0 1-12 0C6 9.800 12 3.500 12 3.500z"/></svg><b>Fuel and service</b><span>Refuel, chain and oil reminders</span></button></li>
+        <li><button type="button" data-do="open9"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="m8.700 10.800 6.100-3.500M8.700 13.200l6.100 3.500"/></svg><b>Share ride</b><span>Send where you are</span></button></li>
+        <li><button type="button" data-do="open5"><svg viewBox="0 0 24 24"><rect x="8" y="5" width="8" height="14" rx="1.800"/><path d="M4.500 9a6 6 0 0 0 0 6M19.500 9a6 6 0 0 1 0 6"/></svg><b>Find my phone</b><span>Rings it, even on silent</span></button></li>
+        <li><button type="button" data-do="open10"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><b>Settings</b><span>The same ones as in the app</span></button></li>
+      </ul>
+    </section>
+
+    <section class="leg" id="arrived" data-scene="7" data-sky="6" data-still="arrived">
+      <h2>You have arrived.</h2>
+      <p>The display sums up the journey: how far, how long, how fast on average. Every ride goes into a log on your phone, with top speed and deepest lean.</p>
+    </section>
+
+    <section class="leg" id="parked" data-scene="5" data-sky="7" data-still="parked">
+      <h2>It keeps watch while you are away.</h2>
+      <p>Switch on the parked alarm and walk off. One knock gets a warning sound. A second knock, or someone lifting the bike off its stand, sets off the siren, and tells your phone if it is in range.</p>
+      <div class="do needs-js">
+        <button type="button" data-do="knock">Knock the bike</button>
+        <button type="button" data-do="alarm">Switch the alarm off</button>
+      </div>
+      <p class="aside">There is crash detection too. After a hard impact it counts down 30 seconds, then your phone texts your position to the person you chose, unless you cancel. It is off until you turn it on, and we are still tuning it on real bikes. <button class="inline needs-js" type="button" data-do="crash">Show the countdown</button></p>
+    </section>
+
+  </div>
+</div>
+
+<section class="app" id="app">
+  <div class="app-text">
+    <h2>Your phone does the thinking.</h2>
+    <p>The Jao app for Android finds the way with Google Maps and sends each turn to the display over Bluetooth. Search for a place, start the route, put the phone away.</p>
+    <p>Everything you can set on the display, you can set in the app. Change one and the other follows.</p>
+  </div>
+  <div class="phones">
+    <figure><div class="phone"><img src="assets/img/app-rides.webp" width="540" height="1128" loading="lazy" alt="The app’s list of rides, with distance, riding time, top speed and lean"></div><figcaption>Every ride, kept</figcaption></figure>
+    <figure><div class="phone"><img src="assets/img/app-sound.webp" width="540" height="1128" loading="lazy" alt="The app’s sound settings: display, phone, both or off"></div><figcaption>Voice or tones</figcaption></figure>
+    <figure><div class="phone"><img src="assets/img/app-riding.webp" width="540" height="1128" loading="lazy" alt="The app’s riding settings: units, speed warning, rest reminder and roads to avoid"></div><figcaption>Set up your way</figcaption></figure>
+  </div>
+</section>
+
+<section class="details" id="details">
+  <h2>Details</h2>
+  <dl>
+    <div><dt>Screen</dt><dd>Round AMOLED, 1.75 inches, 466 × 466 pixels. It sets its own brightness.</dd></div>
+    <div><dt>Controls</dt><dd>Two buttons that work with gloves, and a touch screen you can switch off in the rain.</dd></div>
+    <div><dt>Sound</dt><dd>A built-in speaker for turns and alerts. Music plays on your phone or helmet headset.</dd></div>
+    <div><dt>Phone</dt><dd>Android 8 or newer. There is no iPhone app.</dd></div>
+    <div><dt>Connection</dt><dd>Bluetooth. The first time, you type the six digits shown on the display.</dd></div>
+    <div><dt>Without the phone</dt><dd>Trip, lean, 0–100 timer, fuel reminders and the alarm siren still work. Directions and calls need the phone.</dd></div>
+    <div><dt>Updates</dt><dd>Over Wi-Fi, without a cable.</dd></div>
+    <div><dt>Units</dt><dd>Kilometres or miles, 12 or 24 hour clock.</dd></div>
+  </dl>
+</section>
+
+<section class="end" id="end">
+  <p class="jao" lang="bn">যাও</p>
+  <div class="end-text">
+    <h2>Jao means go.</h2>
+    <p>Version 0.8 is being tested on the road now.</p>
+    <a class="go" id="contact" hidden></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Jao is made by <a href="https://ryens.com/">Ryens Digital</a>, a software studio in Rajshahi. ©&nbsp;2026</p>
+  <p>Street data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/">Open-Meteo</a>. Google Maps, Android, WhatsApp and Messenger belong to their owners, who are not connected with Jao. The names, messages and rides shown here are examples. <a href="licenses.txt">Licences</a></p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
