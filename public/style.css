@@ -6,7 +6,6 @@
 @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url(assets/fonts/barlow-latin-500-normal.woff2) format("woff2"); }
 @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Baloo Da 2"; font-weight: 700; font-display: swap; src: url(assets/fonts/baloo-da-2-bengali-700-normal.woff2) format("woff2"); unicode-range: U+0980-09FF; }
 
 @property --sky { syntax: "<color>"; inherits: true; initial-value: #e6e7ea; }   /* (so that it can fade) */
 :root {
@@ -173,8 +172,9 @@ html:not(.js) .tiles button { pointer-events: none; }
 
 /* ---- the end */
 .end { background: var(--amber); color: var(--black); padding: clamp(40px, 5vw, 80px) var(--pad) clamp(60px, 7vw, 110px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 60px; position: relative; z-index: 2; }
-.jao { font: 700 clamp(190px, 37vw, 620px)/1.02 "Baloo Da 2", sans-serif; margin-left: -.03em; }
-.end-text { padding-bottom: clamp(10px, 4.500vw, 80px); }
+.jao { width: clamp(300px, 54vw, 940px); margin: clamp(20px, 4vw, 70px) 0 clamp(10px, 3vw, 50px); }                       /* the word in Bangla, drawn with the round stroke of the logo */
+.jao svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; }
+.end-text { padding-bottom: clamp(10px, 3vw, 50px); }
 .end-text p { margin-top: 14px; font-size: 1.12em; font-weight: 500; }
 .end .go { background: var(--black); color: #fff; }
 
@@ -257,7 +257,7 @@ footer p { max-width: 62em; text-wrap: pretty; }
   .app { grid-template-columns: 1fr; gap: 36px; padding-top: 72px; padding-bottom: 36px; }
   .details { padding-top: 48px; padding-bottom: 72px; }
   .end { display: block; }
-  .jao { font-size: 56vw; }
+  .jao { width: 100%; max-width: 640px; margin: 24px 0 40px; }
   footer { grid-template-columns: 1fr; }
 }
 @supports (height: 1svh) {                                    /* the height with the browser's bars showing: nothing jumps when they hide */
