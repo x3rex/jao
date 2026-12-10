@@ -37,6 +37,7 @@ function setSound(on) {
   if (on) {
     speaker.ctx ??= new (window.AudioContext || window.webkitAudioContext)();
     speaker.ctx.resume();
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: also with the ring switch on silent
   } else hush();
 }
 function hush() {
@@ -44,11 +45,23 @@ function hush() {
   const n = speaker.now; speaker.now = null;
   if (n) { n.onended = null; n.pause ? n.pause() : n.stop(); }
 }
+// On the web a phrase goes through the same audio context as the tones, because an iPhone lets nothing
+// else play later than the tap that switched the sound on. (A page opened from a folder cannot fetch.)
+const clips = {};
+const clip = name => clips[name] ??= fetch(`assets/voice/${name}.wav`).then(r => r.arrayBuffer()).then(b => speaker.ctx.decodeAudioData(b));
+function start(buf, done) {
+  const s = speaker.ctx.createBufferSource();
+  s.buffer = buf; s.connect(speaker.ctx.destination); s.onended = done;
+  speaker.now = s; s.start();
+}
 function playNext() {
   if (speaker.now || !speaker.queue.length) return;
   const cue = speaker.queue.shift();
   const done = () => { speaker.now = null; playNext(); };
-  if (cue >= VOICE_FIRST) {
+  if (cue >= VOICE_FIRST && location.protocol !== 'file:') {
+    const name = PHRASES[cue - VOICE_FIRST], wait = speaker.now = { stop() {} };
+    clip(name).then(b => { if (speaker.now === wait) start(b, done); }, () => { delete clips[name]; if (speaker.now === wait) done(); });
+  } else if (cue >= VOICE_FIRST) {
     const a = new Audio(`assets/voice/${PHRASES[cue - VOICE_FIRST]}.wav`);
     speaker.now = a; a.onended = a.onerror = done;
     a.play().catch(done);
@@ -57,9 +70,7 @@ function playNext() {
     if (!n) return done();
     const buf = speaker.ctx.createBuffer(1, n, RATE), out = buf.getChannelData(0), at = jao._web_pcm() >> 1;
     for (let i = 0; i < n; i++) out[i] = jao.HEAP16[at + i] / 32768;
-    const s = speaker.ctx.createBufferSource();
-    s.buffer = buf; s.connect(speaker.ctx.destination); s.onended = done;
-    speaker.now = s; s.start();
+    start(buf, done);
   }
 }
 $('#sound').addEventListener('click', () => setSound(!speaker.on));
@@ -92,7 +103,13 @@ function touch(e, down) {
 }
 canvas.addEventListener('pointerdown', e => { if (e.button) return; canvas.setPointerCapture(e.pointerId); touch(e, 1); });
 canvas.addEventListener('pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) touch(e, 1); });
-for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, e => touch(e, 0));
+for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, e => {
+  touch(e, 0);
+  if (scene === 4) setTimeout(() => {                         // swiped to another page: the choice in the text follows
+    const b = jao && scene === 4 && $(`[data-do="page${jao._web_page_now()}"]`);
+    if (b) choose(b);
+  }, 450);
+});
 
 // ---- the two buttons on the side: a press, two presses, held
 for (const key of $$('.key')) {
@@ -143,6 +160,8 @@ document.addEventListener('click', e => {
   if (what.startsWith('page') || what === 'map0' || what === 'map1' || what === 'sprint' || b.closest('.tiles')) choose(b);
   if (what.startsWith('open')) jao._web_show(+what.slice(4)); else ACT[what]();
   if (what !== 'alarm') setTimeout(alarmLabel, 100);
+  const about = b.querySelector('span');                      // on a phone the tiles have no room for it
+  if (about && b.closest('.tiles') && !about.offsetWidth) hint.textContent = about.textContent;
 });
 slider.addEventListener('pointerdown', () => { sliderHeld = true; });
 slider.addEventListener('input', () => {
@@ -157,6 +176,14 @@ slider.addEventListener('input', () => {
 // ---- where the reader is: each part of the text has its scene on the display and its light
 const legs = $$('.leg');
 const HINTS = { 0: 'This is Jao’s real software. Swipe it.', 3: 'PWR answers, BOOT declines.', 5: 'Turn the sound on for this one.', 6: 'Swipe up to close the menu.' };
+
+if (matchMedia('(pointer: coarse)').matches) {               // a finger going up or down scrolls the page, not the display
+  HINTS[0] = 'Real Jao software. Swipe it sideways.';
+  HINTS[6] = 'Tap an icon to open it.';
+  hint.textContent = HINTS[0];
+}
+document.addEventListener('touchstart', () => {}, { passive: true });   // (an iPhone shows presses only with this)
+const SKY = [, '#e6e7ea', '#d8dade', '#c6c9cf', '#b2b6bd', '#22242a', '#17181c', '#0b0b0d'], bar = $('meta[name="theme-color"]');
 
 function enter(l) {
   leg = l;
@@ -174,11 +201,15 @@ function enter(l) {
 }
 function look() {
   const narrow = getComputedStyle($('.ride')).display === 'block';
-  const line = innerHeight * (narrow ? .72 : .55);
+  const top = narrow ? Math.max(0, $('.stage').getBoundingClientRect().bottom) : 0;       // the text starts under the display
+  const line = top + (innerHeight - top) * (narrow ? .45 : .55);
   let l = legs[0];
   for (const x of legs) if (x.getBoundingClientRect().top < line) l = x;
   if (l !== leg) enter(l);
-  $('.top').classList.toggle('away', $('#end').getBoundingClientRect().top < 76);
+  const end = $('#end').getBoundingClientRect().top;
+  $('.top').classList.toggle('away', end < 76);
+  const tint = end < 20 ? '#ffc400' : $('#app').getBoundingClientRect().top < 20 ? SKY[7] : SKY[leg.dataset.sky];
+  if (bar.content !== tint) bar.content = tint;               // the browser's own bar takes the colour of the page
 }
 let due = false;
 addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; look(); }); } }, { passive: true });
